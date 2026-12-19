@@ -13,13 +13,13 @@ import CookieBanner from './components/CookieBanner';
 import { DOORS } from './data/portfolioData';
 
 const CATEGORY_MAP = {
-  'web-developer': { title: 'Web Development — Chaitn', path: '/web-developer/' },
+  'web-developer': { title: 'Web Development — Chaitanya Kale', path: '/web-developer/' },
   'professional-summary': {
-    title: 'Professional Summary — Chaitn',
+    title: 'Professional Summary — Chaitanya Kale',
     path: '/professional-summary/',
   },
-  'it-support': { title: 'IT Support — Chaitn', path: '/it-support/' },
-  resume: { title: 'Resume — Chaitn', path: '/resume/' },
+  'it-support': { title: 'IT Support — Chaitanya Kale', path: '/it-support/' },
+  resume: { title: 'Resume — Chaitanya Kale', path: '/resume/' },
 };
 
 function parseRouteFromPath(pathname) {
@@ -54,7 +54,7 @@ export default function App() {
     if (view === 'category' && categoryId && CATEGORY_MAP[categoryId]) {
       document.title = CATEGORY_MAP[categoryId].title;
     } else {
-      document.title = 'Chaitn — Freelance Web & App Developer';
+      document.title = 'Chaitanya Kale — Portfolio';
     }
   }, [view, categoryId]);
 
