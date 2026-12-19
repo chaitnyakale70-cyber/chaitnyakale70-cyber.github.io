@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.mp4
+*.jpeg
+*.log
+.DS_Store
+vlc-help.txt
+Chaitanya_Kale_Resume 2.pdf
+
