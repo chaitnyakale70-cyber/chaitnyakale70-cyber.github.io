@@ -5,7 +5,6 @@ import {
   EducationObjectiveMockup,
   ErpSummaryMockup,
   SecondaryWebMockup,
-  StudioDisplayMockup,
   TabletMockup,
 } from './Mockups';
 
@@ -21,26 +20,6 @@ export default function CategoryPage({ categoryId, onBackToDoors }) {
               Websites, landing pages and interactive tools, built end to end: from layout and
               interaction to responsive front-end, SEO and launch.
             </p>
-
-            <div className="showcase-card">
-              <div>
-                <div className="showcase-eyebrow">WEBSITE BUILD</div>
-                <h2 className="showcase-name">Sundown Studio</h2>
-                <div className="showcase-tagline">Studio website</div>
-                <p className="showcase-desc">
-                  An editorial website for a multi-disciplinary studio that creates spaces and
-                  experiences: oversized type, a soft red glow that follows the story and a
-                  project list that reveals imagery on hover.
-                </p>
-                <div className="tag-row">
-                  <span className="chip-tag">Design &amp; build</span>
-                  <span className="chip-tag">Motion</span>
-                  <span className="chip-tag">Hover interactions</span>
-                </div>
-                <div className="recording-badge">Screen recording of the build</div>
-              </div>
-              <StudioDisplayMockup />
-            </div>
 
             <div className="showcase-card">
               <div>
