@@ -1,7 +1,26 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DOORS } from '../data/portfolioData';
 
 export default function DoorsSection({ openingDoorId, instantPose = false, onSelectDoor }) {
+  const sectionRef = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setRevealed(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.16 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   const activeDoorIdx = DOORS.findIndex((d) => d.id === openingDoorId);
   const centerIdx = (DOORS.length - 1) / 2;
 
@@ -15,7 +34,11 @@ export default function DoorsSection({ openingDoorId, instantPose = false, onSel
   };
 
   return (
-    <section id="work-section" className="doors-section">
+    <section
+      ref={sectionRef}
+      id="work-section"
+      className={`doors-section ${revealed ? 'doors-visible' : ''}`}
+    >
       <div className="doors-top-meta">
         <span>AVAILABLE FOR WORK</span>
         <span>REMOTE-FIRST, WORLDWIDE</span>
@@ -25,12 +48,13 @@ export default function DoorsSection({ openingDoorId, instantPose = false, onSel
       <h2 className="doors-heading">Magic happens behind the doors</h2>
 
       <div className={`doors-stage ${instantPose ? 'instant-pose' : ''}`} style={stageStyle}>
-        {DOORS.map((door) => {
+        {DOORS.map((door, idx) => {
           const isOpening = openingDoorId === door.id;
           return (
             <div
               key={door.id}
               className={`door-frame ${isOpening ? 'opening' : ''}`}
+              style={{ '--door-delay': `${idx * 90}ms` }}
               onClick={() => onSelectDoor(door.id)}
               role="button"
               tabIndex={0}

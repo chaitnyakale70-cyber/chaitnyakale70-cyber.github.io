@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import Navbar from './components/Navbar';
+import AnimatedBackdrop from './components/AnimatedBackdrop';
 import PullCord from './components/PullCord';
 import HeroSection from './components/HeroSection';
 import DoorsSection from './components/DoorsSection';
@@ -267,7 +268,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className="site-backdrop" aria-hidden="true" />
+      <AnimatedBackdrop theme={theme} />
 
       <Navbar
         activeRoute={activeNav}
